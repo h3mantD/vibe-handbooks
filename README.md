@@ -6,11 +6,11 @@ A growing collection of visual, practical reference handbooks for software engin
 
 | Handbook | Current edition | Formats |
 | --- | --- | --- |
-| [Visual UI/UX Handbook](ui-ux/README.md) | v2.0 | [PDF](ui-ux/handbook.pdf) · [Offline HTML](ui-ux/handbook.html) |
+| [Visual UI/UX Handbook](ui-ux/README.md) | v2.0 | [Offline HTML](ui-ux/handbook.html) · PDF pending |
 
 ## How to use
 
-- Read the PDF for systematic learning and visual reference.
+- Use the HTML handbook for systematic learning and visual reference. PDF editions are not yet uploaded.
 - Download and open the HTML file locally for searchable definitions, diagrams, and copy-ready prompts. GitHub's source preview does not run the interactive handbook.
 - Use examples as a starting point; adapt them to your project's design system, requirements, and constraints.
 

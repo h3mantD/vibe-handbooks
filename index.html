@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visual handbooks for AI-native builders. Discover concepts, develop your taste, learn the right vocabulary and direct AI with precision.">
+  <meta name="color-scheme" content="light dark">
+  <title>Vibe Handbooks — Know what to ask for.</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fbfaf7; --panel: #fff; --text: #1d2428; --muted: #59636a;
+      --line: #deded8; --soft: #f0f1eb; --accent: #176b58; --on-accent: #fff;
+      --diagram: #edf4ef; --diagram-ink: #387362;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101211; --panel: #171a18; --text: #edf0ec; --muted: #a5afa8;
+        --line: #303831; --soft: #202720; --accent: #9bd9b9; --on-accent: #11251b;
+        --diagram: #192c23; --diagram-ink: #91c7a6;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:hover { color: var(--accent); }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 3px; }
+    .wrap { width: min(1060px, calc(100% - 48px)); margin-inline: auto; }
+    .skip { position: absolute; left: 12px; top: -100px; background: var(--panel); padding: 12px; z-index: 5; }
+    .skip:focus { top: 12px; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; min-height: 72px; padding-block: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.035em; text-decoration: none; }
+    .brand svg { width: 30px; height: 30px; color: var(--accent); flex: none; }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: .87rem; color: var(--muted); }
+    nav a { text-decoration: none; }
+    .hero { padding-block: clamp(48px, 9vw, 98px) clamp(44px, 7vw, 75px); max-width: 780px; }
+    .eyebrow { color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.65rem, 7vw, 5.1rem); line-height: .99; letter-spacing: -.065em; margin: 18px 0 22px; font-weight: 740; }
+    .lead { max-width: 650px; font-size: clamp(1rem, 2.2vw, 1.24rem); line-height: 1.65; color: var(--muted); margin: 0 0 27px; }
+    .primary { display: inline-flex; align-items: center; gap: 15px; background: var(--accent); color: var(--on-accent); padding: 12px 18px; min-height: 46px; border-radius: 7px; text-decoration: none; font-weight: 650; font-size: .93rem; }
+    .primary:hover { color: var(--on-accent); opacity: .88; }
+    .section { padding-block: 36px 48px; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 23px; }
+    h2 { font-size: clamp(1.55rem, 3.3vw, 2rem); line-height: 1.2; letter-spacing: -.04em; margin: 0; }
+    .note { font-size: .82rem; color: var(--muted); margin: 0; }
+    .handbook { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+    .handbook-body { padding: clamp(22px, 4vw, 36px); min-width: 0; }
+    .meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: .76rem; color: var(--muted); }
+    .edition { background: var(--soft); color: var(--text); padding: 3px 8px; border-radius: 4px; font-weight: 650; }
+    h3 { font-size: clamp(1.45rem, 3.3vw, 2.2rem); line-height: 1.12; letter-spacing: -.045em; margin: 16px 0 10px; }
+    .description { color: var(--muted); margin: 0 0 20px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 14px 27px; margin: 0 0 22px; }
+    .stats div { display: grid; gap: 0; }
+    .stats dt { font-size: .74rem; color: var(--muted); }
+    .stats dd { margin: 0; font-size: 1.4rem; font-weight: 680; letter-spacing: -.04em; font-variant-numeric: tabular-nums; order: -1; }
+    .actions { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .download { font-size: .88rem; color: var(--muted); }
+    .art { background: var(--diagram); display: grid; place-items: center; padding: 24px; min-height: 220px; border-left: 1px solid var(--line); color: var(--diagram-ink); }
+    .art svg { width: 100%; max-width: 330px; height: auto; }
+    details { margin-top: 18px; border: 1px solid var(--line); border-radius: 7px; padding: 10px 15px; background: var(--panel); font-size: .9rem; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 10px 0 2px; color: var(--muted); }
+    .principles { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; border-block: 1px solid var(--line); }
+    .principle { padding: 20px 18px 23px 0; }
+    .principle + .principle { border-left: 1px solid var(--line); padding-left: 20px; }
+    .number { font-size: .75rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+    .principle h3 { font-size: 1.05rem; letter-spacing: -.02em; margin: 8px 0 6px; }
+    .principle p { font-size: .86rem; color: var(--muted); margin: 0; }
+    .planned { color: var(--muted); max-width: 760px; margin: 12px 0 18px; }
+    .topics { display: flex; gap: 9px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+    .topics li { border: 1px solid var(--line); border-radius: 5px; padding: 6px 11px; font-size: .82rem; background: var(--panel); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; padding-block: 24px 36px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+    @media (max-width: 700px) {
+      .handbook { grid-template-columns: 1fr; }
+      .art { border-left: 0; border-top: 1px solid var(--line); min-height: 0; padding: 20px; }
+      .art svg { max-width: 260px; }
+      .principles { grid-template-columns: 1fr 1fr; }
+      .principle:nth-child(3) { border-left: 0; padding-left: 0; }
+      .principle:nth-child(n+3) { border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 32px); }
+      nav { gap: 14px; }
+      .principles { grid-template-columns: 1fr; }
+      .principle + .principle { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="Vibe Handbooks home">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6"/><path d="M7 9l5 14 4-10 4 10 5-14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Vibe Handbooks
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#library">Library</a>
+        <a href="#approach">Approach</a>
+        <a href="https://github.com/h3mantD/vibe-handbooks">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="eyebrow">Domain knowledge for the AI era</div>
+      <h1 id="headline">Know what<br>to ask for.</h1>
+      <p class="lead">Visual field guides for vibe coders and AI-native creators. Discover what's possible, learn the right vocabulary, develop your taste, and communicate your ideas with precision.</p>
+      <a class="primary" href="#library">Explore the library <span aria-hidden="true">↓</span></a>
+    </section>
+    <section id="library" class="section" aria-labelledby="library-heading">
+      <div class="section-head">
+        <h2 id="library-heading">The library</h2>
+        <p class="note">1 handbook available</p>
+      </div>
+      <!-- Add future published handbooks here using the same article structure. -->
+      <article class="handbook" aria-labelledby="ui-heading">
+        <div class="handbook-body">
+          <div class="meta"><span>01 / Design</span><span class="edition">v2.0 · Current edition</span></div>
+          <h3 id="ui-heading">Visual UI/UX Handbook</h3>
+          <p class="description">Recognize design patterns, understand interface anatomy, distinguish similar concepts, and turn design intent into clear instructions for coding agents.</p>
+          <dl class="stats">
+            <div><dt>Glossary entries</dt><dd>376</dd></div>
+            <div><dt>Illustrated topics</dt><dd>47</dd></div>
+            <div><dt>Alternate-name lookups</dt><dd>99</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="primary" href="./ui-ux/handbook.html">Read handbook <span aria-hidden="true">↗</span></a>
+            <a class="download" href="./ui-ux/handbook.html" download="UI_UX_Visual_Handbook_v2.html">Download HTML</a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="9" y="15" width="302" height="210" rx="9"/>
+            <path d="M9 45h302M80 45v180" opacity=".55"/>
+            <circle cx="22" cy="30" r="3"/><circle cx="33" cy="30" r="3"/><circle cx="44" cy="30" r="3"/>
+            <rect x="21" y="60" width="45" height="16" rx="3" fill="currentColor" fill-opacity=".13"/>
+            <path d="M22 88h39M22 103h31M22 118h35M22 133h28" opacity=".55"/>
+            <rect x="94" y="61" width="94" height="11" rx="2" fill="currentColor" stroke="none"/>
+            <rect x="94" y="80" width="145" height="5" rx="2" fill="currentColor" opacity=".35" stroke="none"/>
+            <rect x="94" y="100" width="131" height="62" rx="5" fill="currentColor" fill-opacity=".11"/>
+            <path d="M105 150l21-17 20 8 20-24 46 9" stroke-width="2"/>
+            <rect x="234" y="100" width="63" height="62" rx="5" fill="currentColor" fill-opacity=".08"/>
+            <circle cx="265.5" cy="131" r="16" stroke-width="4" stroke-dasharray="72 29" transform="rotate(-90 265.5 131)"/>
+            <rect x="94" y="172" width="92" height="39" rx="5"/>
+            <rect x="195" y="172" width="102" height="39" rx="5"/>
+            <path d="M104 185h49M104 196h32M205 185h67M205 196h44" opacity=".6"/>
+          </svg>
+        </div>
+      </article>
+      <details>
+        <summary>Previous edition</summary>
+        <p>Version 1.0 — <a href="./ui-ux/archive/v1/handbook.html">Read archived handbook</a> · <a href="./ui-ux/archive/v1/handbook.html" download="UI_UX_Visual_Handbook_v1.html">Download HTML</a>.</p>
+      </details>
+      <p class="note" style="margin-top:14px">The HTML editions include visual examples, search, navigation and copy-ready prompts. PDF editions are not published here yet.</p>
+    </section>
+    <section id="approach" class="section" aria-labelledby="approach-heading">
+      <div class="section-head"><h2 id="approach-heading">From curiosity to clarity.</h2></div>
+      <div class="principles">
+        <div class="principle"><span class="number">01</span><h3>Discover</h3><p>Find concepts and techniques you didn't know existed.</p></div>
+        <div class="principle"><span class="number">02</span><h3>Recognize</h3><p>Learn their names through memorable visual comparisons.</p></div>
+        <div class="principle"><span class="number">03</span><h3>Develop taste</h3><p>Understand when a technique works, when it doesn't, and why.</p></div>
+        <div class="principle"><span class="number">04</span><h3>Direct AI</h3><p>Communicate your intent precisely and evaluate the result.</p></div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="future-heading">
+      <h2 id="future-heading">Beyond UI/UX</h2>
+      <p class="planned">Future areas of exploration for the library. These are planned subjects, not published handbooks yet.</p>
+      <ul class="topics">
+        <li>Software engineering</li><li>AI &amp; agentic systems</li><li>Photography &amp; lighting</li><li>Cinematography &amp; video editing</li><li>Music &amp; sound design</li><li>Storytelling</li><li>Business &amp; research</li><li>Critical thinking</li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>Vibe Handbooks · Learn the language of creation.</span><a href="https://github.com/h3mantD/vibe-handbooks">View source on GitHub</a></div></footer>
+</body>
+</html>
